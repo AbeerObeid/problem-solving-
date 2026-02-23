@@ -1,0 +1,76 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* body{
+    overflow: hidden;
+    }  /*مشان شيل السكرول الافقي وخلي يلي برا مخفي*/
+
+.navMenu{
+    transform: translateX(100%);
+
+    /* طريقة تانية */
+
+    &.show{
+        transform: translateX(0);
+    }
+
+    transition: 1s all; /*مشان ما تتغير تعليمة ال transform: translateX(100%);*/
+    ul{
+        list-style: none;
+    }
+}
+
+.slider{
+    width: 80vw;
+    height: 90vh;
+    margin: 5vh auto;
+    border: 10px solid blueviolet;
+    display: flex;
+    position: relative;  
+    overflow: hidden;  /*مشان اخفي الابناء يلي برا الاب*/
+
+    .slide{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 30px;
+        flex-shrink: 0; 
+        transition: 1s all;
+        &:nth-child(1){
+            background-color: rgba(3, 179, 3, 0.671);
+        }
+
+        &:nth-child(2){
+            background-color: rgba(239, 159, 10, 0.904);
+        }
+
+        &:nth-child(3){
+            background-color: rgb(243, 107, 107);
+        }
+        
+    }
+
+    .btns{
+        width: 100%;
+        padding: 0 16px;
+        display: flex;
+        justify-content: space-between;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+nav{
+    position:fixed;
+    top: 0;
+    .active{
+        color: blueviolet;
+    }
+}
+section{
+    margin: 1000px 0;
+}
